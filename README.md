@@ -1,54 +1,59 @@
-# proyek-node — Secure Inventaris API (Modul 10)
+# Secure Inventaris API + Frontend React
 
-API inventaris barang dengan Express 5 dan MySQL: CRUD modular, API Key, JWT dan RBAC,
-validasi Zod, rate limit, Helmet, CORS, Swagger UI, serta 25 pengujian Vitest.
+Praktikum Modul 10–11: REST API inventaris (Express 5 + MySQL) yang diamankan
+dengan JWT, API Key per mitra, Zod, rate limit, dan Helmet, ditambah frontend
+React 19 + Vite 8 di folder `frontend/`. Keduanya dipasang pada satu alamat:
+Express melayani hasil build React sekaligus API.
 
-## Menjalankan pertama kali
+## Menjalankan di komputer sendiri
 
-1. Nyalakan MySQL di XAMPP Control Panel.
-2. Di folder proyek, jalankan:
+```
+npm install
+cp .env.example .env          # isi JWT_ACCESS_SECRET dan JWT_REFRESH_SECRET
+npm run db:impor              # buat db_inventaris_l13uji + impor kedua berkas SQL
+npm run dev                   # API di http://localhost:3000
 
-   ```
-   npm install
-   npm run db:impor
-   npm test
-   ```
+npm --prefix frontend install
+npm --prefix frontend run dev # frontend di http://localhost:5173
+```
 
-   `npm run db:impor` membuat `db_inventaris_l13uji` bila belum ada, lalu mengimpor
-   `database/inventaris.sql` (19 barang, total stok 438, 3 kategori, 4 users).
-   **Tabel barang, kategori, dan users akan dibuat ulang.**
+## Pengujian
 
-3. Jalankan server: `npm start`, lalu buka http://localhost:3000/api-docs
+```
+npm run db:uji                # buat ulang db_inventaris_test dari nol
+npm test                      # 37 tes backend
+npm --prefix frontend test    # 26 tes frontend (api.js dan batasan integrasi)
+```
 
-## Akun uji
+GitHub Actions (`.github/workflows/ci.yml`) menjalankan semuanya pada setiap
+push ke `main`, dengan MySQL 8.0 di container. Secret yang diperlukan di
+repositori: `JWT_ACCESS_SECRET` dan `JWT_REFRESH_SECRET`.
 
-| Peran | Email | Kata sandi |
+## Deploy satu alamat (Kroombox atau hosting Node.js lain)
+
+- Build command: `npm run build` (memasang dependensi frontend lalu `vite build`)
+- Start command: `npm start`
+- Node.js 22
+- Impor `database/inventaris.sql` lalu `database/modul11.sql`
+- Env: `NODE_ENV=production`, `TRUST_PROXY=1`, `CORS_ORIGIN` dan `PUBLIC_URL`
+  berisi alamat situs, dua JWT secret baru, `JWT_ACCESS_EXPIRES=15m`,
+  `JWT_REFRESH_EXPIRES=7d`. Kredensial basis data (`DB_HOST`, `DB_DATABASE`,
+  `DB_USERNAME`, `DB_PASSWORD`) dan `PORT` diisi panel.
+
+## Endpoint utama
+
+| Metode | Alamat | Akses |
 |---|---|---|
-| admin | admin@inventaris.test | password123 |
-| staf | staf@inventaris.test | password123 |
+| GET | `/health`, `/api/health` | publik, cek basis data |
+| GET | `/api/products` | publik, katalog |
+| POST | `/api/auth/login`, `/api/auth/refresh`, `/api/auth/logout` | publik |
+| GET | `/api/auth/profil` | JWT |
+| GET | `/api/barang`, `/api/barang/:id` | JWT |
+| POST/PATCH/DELETE | `/api/barang` | JWT + admin |
+| GET | `/api/publik/ringkasan` | header `x-api-key` |
 
-API Key: `key-inventaris-modul10-rahasia` (header `x-api-key`).
+Dokumentasi interaktif: `/api-docs`. API Key mitra dibuat dengan
+`npm run api-key -- "Nama Mitra"`; kunci hanya ditampilkan sekali.
 
-## Endpoint
-
-| Metode | Alamat | Pengaman |
-|---|---|---|
-| POST | /api/auth/login | rate limit 5/menit |
-| POST | /api/auth/refresh | refresh token (sekali pakai) |
-| GET | /api/auth/profil | JWT |
-| GET | /api/barang | JWT |
-| GET | /api/barang/:id | JWT |
-| POST | /api/barang | JWT + admin + validasi |
-| PATCH | /api/barang/:id | JWT + admin + validasi |
-| DELETE | /api/barang/:id | JWT + admin |
-| GET | /api/publik/ringkasan | API Key |
-
-## Catatan
-
-- Isi `database/inventaris.sql` disusun ulang mengikuti angka pembanding modul karena
-  berkas skema resmi dari LMS tidak ada di laptop. Kalau berkas resmi sudah didapat,
-  impor berkas resmi itu.
-- `vitest.config.mjs` memakai ekstensi `.mjs` (modul menulis `.js`) supaya Vite tidak
-  memberi peringatan sintaks ESM pada proyek CommonJS.
-- `skemaUbah` tidak memakai `.default('unit')` pada kolom satuan, karena pada Zod 4
-  default tetap terisi walaupun kolomnya opsional dan PATCH akan ikut menimpa satuan.
+Akun uji: `admin@inventaris.test` dan `staf@inventaris.test`, kata sandi
+`password123`.

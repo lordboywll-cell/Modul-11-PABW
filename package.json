@@ -9,7 +9,8 @@
     "test": "vitest run",
     "db:impor": "node scripts/impor-db.js",
     "db:uji": "node scripts/siapkan-db-uji.js",
-    "api-key": "node scripts/buat-api-key.js"
+    "api-key": "node scripts/buat-api-key.js",
+    "build": "npm --prefix frontend ci --include=dev && npm --prefix frontend run build"
   },
   "license": "ISC",
   "dependencies": {
@@ -27,5 +28,8 @@
   "devDependencies": {
     "supertest": "^7.3.2",
     "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }
