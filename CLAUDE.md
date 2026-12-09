@@ -45,7 +45,12 @@ Sudah selesai:
 - Tes: backend 37, frontend 26. Repo `lordboywll-cell/Modul-11-PABW` (identitas commit noreply), CI run gagal (secret kosong) lalu lulus.
 - Bukti dan draft jawaban jurnal di folder `bukti/` (di-ignore git), termasuk `bukti/JAWABAN-JURNAL.md`.
 
-Belum: soal 2 (deploy Kroombox) menunggu akun Marcel. Setelah deploy, isi bagian soal 2 di `bukti/JAWABAN-JURNAL.md` dengan hasil nyata.
+- Soal 2: deploy Kroombox (akun praktikum5, ZIP, bentuk "Bersama di satu alamat") di https://inventaris-lordboy.kii.lat. Katalog, /api, /api/health, /api/products (19 produk, stok 438) jalan. Jurnal sudah disubmit 9 Des 2026.
+
+Sisa (opsional):
+- Login di situs produksi masih 500 karena JWT_ACCESS_SECRET/JWT_REFRESH_SECRET belum diisi di tab Env bagian API. Nilai siap tempel ada di `bukti/soal2/env-tempel.txt`.
+- Bentuk "Bersama" hanya meneruskan /api ke Node, jadi /health dan /api-docs dijawab React. Health check pakai /api/health.
+- Setelah dinilai: ganti password akun uji atau matikan situs (repo publik memuat password123).
 
 ### Struktur
 
