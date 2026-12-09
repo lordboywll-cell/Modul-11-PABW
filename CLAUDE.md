@@ -30,11 +30,22 @@ Catatan MariaDB: kalau ada SQL yang pakai collation `utf8mb4_0900_ai_ci` (khusus
 
 Proyek Modul 10 dibangun ulang dari PDF modulnya, karena proyek aslinya nggak ada di laptop ini. Kemungkinan dulu dikerjain di PC lab.
 
-- Di workspace cloud: `npm test` → **25 passed** (22 manual + 3 AI). Setelah test, DB tetap 19 barang dengan stok 438.
-- **Belum diverifikasi di laptop.** Langkah yang belum dijalanin:
-  1. Bikin `.env` dari `.env.example`. Isi `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, dan `API_KEY` sesuai nilai di Modul 10 halaman 2.
-  2. Nyalain MySQL XAMPP.
-  3. Jalanin `npm install`, `npm run db:impor`, lalu `npm test`. Target: 25 passed.
+- Sudah diverifikasi di laptop (9 Des 2026): 25 passed sebelum kode Modul 11 masuk.
+
+## Status Modul 11 + Jurnal (9 Des 2026)
+
+Yang dikumpulkan adalah **Laporan Jurnal Praktikum di web** (3 soal), bukan Latihan Jurnal di PDF:
+1. Frontend katalog produk vibecoding (`GET ${VITE_API_URL}/products`, useEffect + fetch, review hasil AI).
+2. Deploy hasil soal ke Kroombox.
+3. Integrasi frontend-backend pakai agentic AI: `src/lib/api.js` satu-satunya jalur HTTP, CORS dari `CORS_ORIGIN`, tes.
+
+Sudah selesai:
+- Backend Modul 11 (DB uji, API key hash, token_dicabut, logout, health, trust proxy) + `GET /api/products` publik.
+- Frontend: soal 1 (`frontend/prompts/soal1*.md`), soal 3 (`frontend/prompts/soal3-*.md`). `VITE_API_URL` berisi awalan `/api` (dev `http://localhost:3000/api`, produksi `/api`).
+- Tes: backend 37, frontend 26. Repo `lordboywll-cell/Modul-11-PABW` (identitas commit noreply), CI run gagal (secret kosong) lalu lulus.
+- Bukti dan draft jawaban jurnal di folder `bukti/` (di-ignore git), termasuk `bukti/JAWABAN-JURNAL.md`.
+
+Belum: soal 2 (deploy Kroombox) menunggu akun Marcel. Setelah deploy, isi bagian soal 2 di `bukti/JAWABAN-JURNAL.md` dengan hasil nyata.
 
 ### Struktur
 
