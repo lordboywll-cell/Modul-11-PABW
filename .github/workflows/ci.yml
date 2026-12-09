@@ -1,0 +1,65 @@
+# .github/workflows/ci.yml
+# Continuous Integration: setiap push dan pull request ke main menjalankan
+# seluruh pengujian otomatis pada MySQL yang disediakan GitHub Actions.
+name: CI Inventaris API
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: rahasia_ci
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -prahasia_ci"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: rahasia_ci
+      DB_NAME: db_inventaris_l13uji
+      DB_NAME_TEST: db_inventaris_test
+      JWT_ACCESS_SECRET: ${{ secrets.JWT_ACCESS_SECRET }}
+      JWT_REFRESH_SECRET: ${{ secrets.JWT_REFRESH_SECRET }}
+
+    steps:
+      - name: Ambil kode dari repositori
+        uses: actions/checkout@v6
+
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            frontend/package-lock.json
+
+      - name: Pasang dependensi
+        run: npm ci
+
+      - name: Siapkan basis data uji
+        run: npm run db:uji
+
+      - name: Jalankan pengujian
+        run: npm test
+
+      - name: Pasang dependensi frontend
+        run: npm --prefix frontend ci
+
+      - name: Jalankan pengujian frontend
+        run: npm --prefix frontend test

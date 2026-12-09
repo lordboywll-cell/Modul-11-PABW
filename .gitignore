@@ -1,0 +1,12 @@
+node_modules/
+.env
+*.log
+
+# hasil build frontend dibuat ulang oleh npm run build (lokal maupun di panel)
+dist/
+
+# catatan bukti untuk laporan praktikum, tidak ikut ke repositori
+bukti/
+
+# konfigurasi lokal Claude Code
+.claude/
