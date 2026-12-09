@@ -69,7 +69,7 @@ label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.9rem; f
 .memuat { text-align: center; margin-top: 20vh; color: var(--redup); }
 
 /* login */
-.halaman-login { min-height: 100vh; display: grid; place-items: center; padding: 1rem; }
+.halaman-login { min-height: 70vh; display: grid; place-items: center; padding: 1rem; }
 .halaman-login form { width: min(380px, 100%); display: flex; flex-direction: column; gap: 0.9rem; }
 
 /* tata letak */
@@ -124,7 +124,6 @@ th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; color
 .aksi-form { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.4rem; }
 
 /* katalog produk */
-.katalog { max-width: 1040px; margin: 2rem auto; padding: 0 1rem; }
 .katalog-kepala { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 1rem; }
 .grid-produk {
   list-style: none;
@@ -147,3 +146,9 @@ th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; color
   color: var(--redup);
 }
 .galat p { margin: 0 0 0.5rem; }
+
+/* navigasi */
+.aplikasi nav { display: flex; align-items: center; gap: 1.25rem; }
+.aplikasi nav a { color: var(--redup); text-decoration: none; font-size: 0.92rem; padding: 0.2rem 0; border-bottom: 2px solid transparent; }
+.aplikasi nav a:hover { color: var(--teks); }
+.aplikasi nav a.aktif { color: var(--teks); border-bottom-color: var(--utama); }
